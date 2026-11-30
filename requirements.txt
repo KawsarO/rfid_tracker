@@ -1,0 +1,7 @@
+fastapi>=0.110
+pydantic>=2
+uvicorn>=0.29
+websockets>=12   # uvicorn needs this to serve the /ws/live feed
+requests>=2.31
+# Optional: serial barcode scanners and serial label printers
+pyserial>=3.5

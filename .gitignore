@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+
+# Local settings (copy .env.example to .env)
+.env
+.env.local
+
+# Runtime data: SQLite database and printed label files
+data/
+labels/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+
+# IDE
+.vs/
+*.vsidx
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

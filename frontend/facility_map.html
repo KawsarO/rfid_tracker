@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facility Map - RFID Tracking</title>
+    <link rel="stylesheet" href="/static/facility_map.css">
+</head>
+<body>
+    <header class="header">
+        <div class="brand">⬡ FACILITY MAP VIEWPORT</div>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search EPC or Asset Name...">
+        </div>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="stat-box">
+                <div class="stat-title">TOTAL ACTIVE TAGS</div>
+                <div class="stat-value" id="totalTags">0</div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">ZONE DISTRIBUTION</div>
+                <ul class="zone-list" id="zoneList">
+                </ul>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">SIGNAL LEGEND</div>
+                <div class="legend">
+                    <div class="legend-item"><div class="dot green"></div> &gt; -60 dBm (Strong)</div>
+                    <div class="legend-item"><div class="dot yellow"></div> -60 to -70 dBm (Good)</div>
+                    <div class="legend-item"><div class="dot red"></div> &lt; -70 dBm (Weak)</div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="map-container">
+            <div class="map-wrapper" id="mapWrapper">
+                <svg id="map" role="img" aria-label="Facility floor map" style="width:100%;height:auto;display:block"></svg>
+            </div>
+        </main>
+    </div>
+
+    <div class="drawer" id="historyDrawer">
+        <div class="drawer-header">
+            <div>
+                <h2 id="drawerAssetName">Asset Name</h2>
+                <div class="epc-text" id="drawerEpc">EPC</div>
+            </div>
+            <button class="close-btn" id="closeDrawer">×</button>
+        </div>
+        <div class="drawer-content">
+            <table class="details-table">
+                <tr><td>Current Location</td><td id="drawerLocation" class="highlight">--</td></tr>
+                <tr><td>Last Seen</td><td id="drawerLastSeen">--</td></tr>
+                <tr><td>Signal Strength</td><td id="drawerRssi">--</td></tr>
+                <tr><td>Total Reads</td><td id="drawerReads">--</td></tr>
+            </table>
+
+            <h3 style="margin: 20px 0 10px; font-size: 12px; color: #94a3b8;">MOVEMENT HISTORY (LAST 10)</h3>
+            <div class="history-timeline" id="historyTimeline">
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/facility_map.js"></script>
+</body>
+</html>

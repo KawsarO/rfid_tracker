@@ -1,0 +1,62 @@
+{
+  "facility": { "name": "Demo Facility" },
+
+  "map": {
+    "width": 1000,
+    "height": 600,
+    "pixels_per_foot": 8,
+    "background": null
+  },
+
+  "distance": {
+    "rssi_at_one_foot": -60.0,
+    "path_loss_exponent": 2.5
+  },
+
+  "zones": [
+    { "id": "receiving", "name": "Receiving Bay", "color": "#2f8cff", "polygon": [[20, 20], [300, 20], [300, 280], [20, 280]] },
+    { "id": "zone-a",    "name": "Zone A",        "color": "#9b6fff", "polygon": [[320, 20], [660, 20], [660, 280], [320, 280]] },
+    { "id": "zone-b",    "name": "Zone B",        "color": "#00c875", "polygon": [[680, 20], [980, 20], [980, 280], [680, 280]] },
+    { "id": "storage",   "name": "Storage",       "color": "#f5a623", "polygon": [[20, 300], [480, 300], [480, 580], [20, 580]] },
+    { "id": "shipping",  "name": "Shipping Dock", "color": "#ff5c7a", "polygon": [[500, 300], [980, 300], [980, 580], [500, 580]] }
+  ],
+
+  "readers": [
+    { "id": "reader-01", "name": "Reader-01", "type": "simulated", "zone": "Receiving Bay", "x": 160, "y": 150, "radius": 90,
+      "antenna_zones": { "External 1": "Receiving Bay", "External 2": "Receiving Bay" } },
+    { "id": "reader-02", "name": "Reader-02", "type": "simulated", "zone": "Zone A",        "x": 490, "y": 150, "radius": 90 },
+    { "id": "reader-03", "name": "Reader-03", "type": "simulated", "zone": "Zone B",        "x": 830, "y": 150, "radius": 90 },
+    { "id": "reader-04", "name": "Reader-04", "type": "simulated", "zone": "Storage",       "x": 250, "y": 440, "radius": 90 },
+    { "id": "reader-05", "name": "North Gate Reader", "type": "simulated", "zone": "Receiving Bay", "x": 160, "y": 40,  "radius": 40 },
+    { "id": "reader-06", "name": "South Gate Reader", "type": "simulated", "zone": "Shipping Dock", "x": 740, "y": 560, "radius": 40 },
+
+    { "id": "reader-turck-example", "name": "Example Turck Reader", "type": "turck_http", "enabled": false,
+      "host": "192.0.2.10", "port": 32760, "zone": "Zone A", "x": 560, "y": 200, "radius": 90,
+      "poll_interval": 2.0, "timeout_ms": 250 }
+  ],
+
+  "gates": [
+    { "id": "north-gate", "name": "North Gate", "reader": "reader-05", "direction": "in" },
+    { "id": "south-gate", "name": "South Gate", "reader": "reader-06", "direction": "out", "alert_unless_checked_out": true }
+  ],
+
+  "scanners": [
+    { "id": "scanner-ui",     "name": "Dashboard scan box", "type": "http" },
+    { "id": "scanner-serial", "name": "USB serial scanner", "type": "serial", "enabled": false,
+      "port": "COM3", "baudrate": 9600, "action": "lookup" }
+  ],
+
+  "printers": [
+    { "id": "printer-mock", "name": "Dry-run printer", "type": "mock" },
+    { "id": "printer-file", "name": "ZPL to file",     "type": "file", "path": "labels" },
+    { "id": "printer-zebra", "name": "Network label printer", "type": "network", "enabled": false,
+      "host": "192.0.2.20", "port": 9100, "encode_rfid": true }
+  ],
+
+  "simulation": {
+    "tag_count": 12,
+    "seed": 42,
+    "move_probability": 0.08,
+    "poll_interval": 1.5
+  }
+}
